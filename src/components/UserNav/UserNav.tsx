@@ -35,8 +35,10 @@ export default function UserNav ({ type }: UserNavProps) {
                     to={'/recommend'}
                     className={({ isActive }) => 
                         clsx(
+                            css.navItem,
                             css[type],
                             {
+                                [css.active]: isActive,
                                 [css.activeMenu]: isActive && !isHeader,
                                 [css.activeHeader]: isActive && isHeader,
                             }
@@ -53,6 +55,7 @@ export default function UserNav ({ type }: UserNavProps) {
                         clsx(
                             css[type],
                             {
+                                [css.active]: isActive,
                                 [css.activeMenu]: isActive && !isHeader,
                                 [css.activeHeader]: isActive && isHeader,
                             }

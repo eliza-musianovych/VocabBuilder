@@ -1,0 +1,33 @@
+.dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 32px;
+}
+
+.learningContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+@media screen and (min-width: 768px) {
+    .dashboard {
+    gap: 28px;
+    margin-bottom: 28px;
+}
+
+    .learningContainer {
+        flex-direction: row;
+        gap: 16px;
+        align-items: center;
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .dashboard {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-bottom: 37px;
+}
+}

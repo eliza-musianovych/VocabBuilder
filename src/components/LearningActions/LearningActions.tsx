@@ -1,14 +1,18 @@
 import { NavLink } from 'react-router-dom';
 import css from './LearningActions.module.css'
+import { useUi } from '../../Ui/useUi';
 
-export default function LearningActions () {
+export default function LearningActions ({ type }: { type: 'dictionary' | 'recommend' }) {
+    const { openAddWord } = useUi();
+
     return(
         <div 
         className={css.container}
         >
-            <button
+            {type === 'dictionary' && <button
             type='button'
             className={css.btn}
+            onClick={openAddWord}
             >
                 Add word 
                 <svg
@@ -18,7 +22,7 @@ export default function LearningActions () {
                 >
                     <use href='/sprite.svg#icon-plus' />
                 </svg>
-            </button>
+            </button>}
             <NavLink 
             to={'/training'}
             className={css.btn}

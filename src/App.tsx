@@ -13,11 +13,23 @@ import Dictionary from './pages/Dictionary';
 import Sidebar from './components/Sidebar/Sidebar';
 import { useState } from 'react';
 import PublicRoutes from './routing/PublicRoutes';
+import Modal from './components/Modal/Modal';
+import AddWordForm from './components/AddWordForm/AddWordForm';
+import { useUi } from './Ui/useUi';
+import EditForm from './components/EditForm/EditForm';
+import Recommend from './pages/Recommend';
 
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const closeMenu = () => setIsMenuOpen(false);
   const openMenu = () => setIsMenuOpen(true);
+
+  const { isAddWordOpen } = useUi();
+  const { closeAddWord } = useUi();
+
+  const { isEditWordOpen } = useUi();
+  const { closeEditWord } = useUi();
+  const { editingWord } = useUi();
 
   return (
     <>
@@ -34,9 +46,21 @@ function App() {
         </Route>
 
         <Route element={<PrivateRoutes />}>
-          <Route path='/dictionary' element={<Dictionary/>} />
+          <Route path='/dictionary' element={<Dictionary />} />
+          <Route path='/recommend' element={<Recommend />} />
         </Route>     
       </Routes>
+
+      {isAddWordOpen && 
+      <Modal onClose={closeAddWord}>
+        <AddWordForm />
+      </Modal>
+      }
+      
+      {isEditWordOpen && editingWord &&
+      <Modal onClose={closeEditWord}>
+        <EditForm word={editingWord}/>
+      </Modal>}
     </>
   )
 };

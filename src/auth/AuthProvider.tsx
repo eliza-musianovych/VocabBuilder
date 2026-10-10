@@ -30,8 +30,17 @@ export function AuthProvider({ children }: {children: React.ReactNode }) {
 
     if (loading) return null;
 
+    const isAuthenticated = Boolean(user);
+
     return (
-        <AuthContext.Provider value={{ user, setUser, loading }}>
+        <AuthContext.Provider 
+        value={{ 
+            user, 
+            isAuthenticated,
+            setUser, 
+            loading 
+            }}
+        >
             {children}
         </AuthContext.Provider>
     )

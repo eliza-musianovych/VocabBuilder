@@ -17,6 +17,7 @@ import { register } from '../../services/authServices';
 import clsx from 'clsx';
 import { useAuth } from '../../auth/useAuth';
 import toast from 'react-hot-toast';
+import ErrorText from '../ErrorText/ErrorText';
 
 export default function RegisterForm () {
     const fieldId = useId();
@@ -93,18 +94,7 @@ export default function RegisterForm () {
                         <ErrorMessage
                         name='name'
                         >
-                            {msg => (
-                                <span className={css.error}>
-                                    <svg 
-                                    className={css.messageIcon}
-                                    width={16}
-                                    height={16}
-                                    >
-                                        <use href='/sprite.svg#icon-error-warning-fill' />
-                                    </svg>
-                                    {msg}
-                                </span>
-                            )}
+                            {msg => <ErrorText msg={msg} />}
                         </ErrorMessage>
                         {touched.name && !errors.name && values.name && (
                             <span className={css.success}>
@@ -132,18 +122,7 @@ export default function RegisterForm () {
                         <ErrorMessage
                         name='email'
                         >
-                            {msg => (
-                                <span className={css.error}>
-                                    <svg 
-                                    className={css.messageIcon}
-                                    width={16}
-                                    height={16}
-                                    >
-                                        <use href='/sprite.svg#icon-error-warning-fill' />
-                                    </svg>
-                                    {msg}
-                                </span>
-                            )}
+                            {msg => <ErrorText msg={msg} />}
                         </ErrorMessage>
                         {touched.email && !errors.email && values.email && (
                             <span className={css.success}>
@@ -192,18 +171,7 @@ export default function RegisterForm () {
                         <ErrorMessage
                         name='password'
                         >
-                            {msg => (
-                                <span className={css.error}>
-                                    <svg 
-                                    className={css.messageIcon}
-                                    width={16}
-                                    height={16}
-                                    >
-                                        <use href='/sprite.svg#icon-error-warning-fill' />
-                                    </svg>
-                                    {msg}
-                                </span>
-                            )}
+                            {msg => <ErrorText msg={msg} />}
                         </ErrorMessage>
                         {touched.password && !errors.password && values.password && (
                             <span className={css.success}>

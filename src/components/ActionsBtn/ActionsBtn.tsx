@@ -1,68 +1,78 @@
 import css from './ActionsBtn.module.css'
-import { useEffect, useRef } from 'react';
+
+import axios from 'axios';
+import toast from 'react-hot-toast';
 import type { OwnWord } from '../../types/wordTypes'
+import { useUi } from '../../Ui/useUi';
+import { deleteUsersWord } from '../../services/wordServices';
+import { useQueryClient } from '@tanstack/react-query';
+import { FaRegTrashAlt } from "react-icons/fa";
+import { LuPen } from "react-icons/lu";
 
 type ActionBtnProps = {
     word: OwnWord,
-    anchorRect: DOMRect | null,
     onClose: () => void,
 }
 
-export default function ActionBtn ({ word, anchorRect, onClose }: ActionBtnProps) {
-    const popupRef = useRef<HTMLDivElement | null>(null);
+export default function ActionBtn ({ word, onClose }: ActionBtnProps) {
+    const { openEditWord } = useUi();
 
-    useEffect(() => {
-        const handleClickOutside = (event: MouseEvent) => {
-            if (
-                popupRef.current &&
-                !popupRef.current.contains(event.target as Node)
-            ) {
-                onClose();
-            }
+    const queryClient = useQueryClient();
+
+    const handleDelete = async () => {
+        try {
+            await deleteUsersWord(word._id);
+
+            queryClient.invalidateQueries({
+                queryKey: ['words']
+            });
+            queryClient.invalidateQueries({
+                queryKey: ['statistics']
+            });
+
+            onClose();
+            } catch (error: unknown) {
+                if (axios.isAxiosError(error)) {
+                const status = error.response?.status;
+
+                switch (status) {
+                  case 400:
+                    toast.error('Будь ласка, перевірте введені дані.');
+                    break;
+                  case 401:
+                    toast.error('Таке слово не знайдено');
+                    break;
+                  case 404:
+                    toast.error('Послугу не знайдено');
+                    break;
+                  case 500:
+                    toast.error('Сталася помилка на сервері. Спробуйте пізніше.');
+                    break;
+                  default:
+                    toast.error('Щось пішло не так. Спробуйте ще раз.');
+                }
+              } else {
+                toast.error('Невідома помилка.');
+              }
+            } 
         };
-
-        document.addEventListener('mousedown', handleClickOutside);
-
-        return () => {
-            document.removeEventListener('mousedown', handleClickOutside);
-        };
-    }, [onClose]);
-
-    if (!anchorRect) return null;
 
     return(
-        <div
-        ref={popupRef}
-        className={css.container}
-        style={{
-            top: anchorRect.bottom + 4,
-            left: anchorRect.right - 85,
-        }}
-        >
+        <div className={css.container}>
             <button
             type='button'
             className={css.btn}
+            onClick={() => openEditWord(word)}
             >
-                <svg
-                className={css.icon}
-                width={20}
-                height={20}
-                >
-                    <use href='/sprite.svg#icon-edit' />
-                </svg>
+                <LuPen size={16} color='var(--green)'/>
                 Edit
             </button>
             <button
             type='button'
             className={css.btn}
+            onClick={handleDelete}
             >
-                <svg
-                className={css.icon}
-                width={20}
-                height={20}
-                >
-                    <use href='/sprite.svg#icon-trash' />
-                </svg>
+                <FaRegTrashAlt size={16} color='var(--green)'/>
                 Delete
             </button>
         </div>

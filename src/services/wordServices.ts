@@ -1,4 +1,3 @@
-import axios from "axios"
 import type { 
     Category, 
     WordsHttpResponse, 
@@ -11,42 +10,20 @@ import type {
     AnswersResponse,
     OwnWord
 } from "../types/wordTypes";
-
-const URL = 'https://vocab-builder-backend.p.goit.global/api';
-
-const token = localStorage.getItem('token');
+import { api } from "./api";
 
 export const getCategories = async (): Promise<Category[]> => {
-    const response = await axios.get<Category[]>(
-        `${URL}/words/categories`, {
-            headers: {
-                Authorization: `Bearer ${token}`,
-            },
-        }
-    );
+    const response = await api.get<Category[]>(`/categories`);
     return response.data;
 };
 
 export const createWord = async (data: WordRequest): Promise<OwnWord> => {
-    const response = await axios.post<OwnWord>(
-        `${URL}/words/create`, 
-        {
-            data,
-            headers: {
-                Authorization: `Bearer ${token}`,
-            },
-        });
+    const response = await api.post<OwnWord>(`/create`, data);
     return response.data;
 };
 
 export const addNewWordById = async (id: string): Promise<OwnWord> => {
-    const response = await axios.post<OwnWord>(
-        `${URL}/words/add/${id}`, 
-        {
-            headers: {
-                Authorization: `Bearer ${token}`,
-            },
-        });
+    const response = await api.post<OwnWord>(`/add/${id}`);
     return response.data;
 };
 
@@ -54,14 +31,7 @@ export const editWord = async (
     id: string,
     data: WordRequest,
 ): Promise<OwnWord> => {
-    const response = await axios.patch<OwnWord>(
-        `${URL}/words/add/${id}`, 
-        {
-            data,
-            headers: {
-                Authorization: `Bearer ${token}`,
-            },
-        });
+    const response = await api.patch<OwnWord>(`/edit/${id}`, data);
     return response.data;
 };
 
@@ -80,13 +50,7 @@ export const getAllWords = async (
         limit: limit.toString(),
     });
 
-    const response = await axios.get<WordsHttpResponse>(
-        `${URL}/words/all?${parametrs}`, 
-        {
-            headers: {
-                Authorization: `Bearer ${token}`,
-            },
-        });
+    const response = await api.get<WordsHttpResponse>(`/all?${parametrs}`);
     return response.data;
 };
 
@@ -105,57 +69,26 @@ export const getUsersWords = async (
         limit: limit.toString(),
     });
 
-    const response = await axios.get<UsersWordsHttpResponse>(
-        `${URL}/words/own?${parametrs}`, 
-        {
-            headers: {
-                Authorization: `Bearer ${token}`,
-            },
-        });
+    const response = await api.get<UsersWordsHttpResponse>(`/own?${parametrs}`);
     return response.data;
 };
 
 export const deleteUsersWord = async (id: string): Promise<DeleteResponse> => {
-    const response = await axios.delete<DeleteResponse>(
-        `${URL}/words/delete/${id}`, 
-        {
-            headers: {
-                Authorization: `Bearer ${token}`,
-            },
-        });
+    const response = await api.delete<DeleteResponse>(`/delete/${id}`);
     return response.data;
 };
 
 export const getStatistics = async (): Promise<StatisticsResponse> => {
-    const response = await axios.get<StatisticsResponse>(
-        `${URL}/words/statistics`,
-        {
-            headers: {
-                Authorization: `Bearer ${token}`,
-            },
-        });
+    const response = await api.get<StatisticsResponse>(`/statistics`);
     return response.data;
 };
 
 export const getTasks = async (): Promise<TasksResponse> => {
-    const response = await axios.get<TasksResponse>(
-        `${URL}/words/tasks`, 
-        {
-            headers: {
-                Authorization: `Bearer ${token}`,
-            },
-        });
+    const response = await api.get<TasksResponse>(`/tasks`);
     return response.data;
 };
 
 export const postAnswers = async (data: AnswersRequest): Promise<AnswersResponse> => {
-    const response = await axios.post<AnswersResponse>(
-        `${URL}/words/answers`, 
-        {
-            data,
-            headers: {
-                Authorization: `Bearer ${token}`,
-            },
-        });
+    const response = await api.post<AnswersResponse>(`/answers`, data);
     return response.data;
 };

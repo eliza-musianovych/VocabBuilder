@@ -2,7 +2,6 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    margin-bottom: 14px;
 }
 
 .container {
@@ -18,6 +17,7 @@
     line-height: 1.5;
     color: var(--black);
     width: 100%;
+    min-width: 274px;
 }
 
 .keyword:hover,
@@ -52,6 +52,7 @@
     line-height: 1.5;
     color: var(--black);
     width: 100%;
+    min-width: 164px;
 
     box-shadow: none;
 }
@@ -60,6 +61,7 @@
 .form :global(.categories__control):active
 .form :global(.categories__control):focus {
     border-color: var(--green);
+    cursor: pointer;
 }
 
 .form :global(.categories__dropdown-indicator) {
@@ -134,6 +136,47 @@
     align-items: center;
 }
 
+.input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.customRadio {
+    width: 18px;
+    height: 18px;
+    border-radius: 10px;
+    border: 2px solid rgba(18, 20, 23, 0.2);
+    position: relative;
+    box-sizing: border-box;
+}
+
+.customRadio::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border-radius: 5px;
+    background-color: var(--green);
+    opacity: 0;
+    transform: scale(0.6);
+    transition: 0.2s ease;
+}
+
+.input:checked + .customRadio {
+    border-color: var(--green);
+}
+
+.input:checked + .customRadio::after {
+    opacity: 1;
+    transform: scale(1);
+}
+
 .hidden {
     visibility: hidden;
+}
+
+@media screen and (min-width: 768px) {
+    .form {
+        flex-direction: row;
+    }
 }

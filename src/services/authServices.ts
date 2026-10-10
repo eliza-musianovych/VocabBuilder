@@ -17,6 +17,7 @@ export const getUser = async () => {
 };
 
 export const register = async (data: RegisterRequest) => {
+    console.log(data);
     const response = await axios.post(`${URL}/users/signup`, data);
 
     const token = response.data.token;

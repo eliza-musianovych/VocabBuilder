@@ -1,0 +1,51 @@
+.main {
+    padding: 32px 16px 48px 16px;
+}
+
+.tableContainer {
+    position: relative;
+    width: 100%;
+    margin-bottom: 32px;
+}
+
+.headerWithIcon {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@media screen and (min-width: 768px) {
+    .main {
+        padding: 80px 32px 48px;
+    }
+
+    .actionContainer {
+    gap: 28px;
+    margin-bottom: 28px;
+}
+
+    .learningContainer {
+        flex-direction: row;
+        gap: 16px;
+        align-items: center;
+    }
+
+    .tableContainer {
+    padding: 18px;
+    background: #fff;
+    border-radius: 15px;
+}
+}
+
+@media screen and (min-width: 1440px) {
+    .main {
+        padding-left: 100px;
+        padding-right: 100px;
+    }
+
+    .actionContainer {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-bottom: 37px;
+}
+}

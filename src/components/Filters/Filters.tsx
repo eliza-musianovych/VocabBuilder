@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import Select from 'react-select';
 import css from './Filters.module.css'
 import type { Category } from '../../types/wordTypes';
 import clsx from 'clsx';
+import Select from 'react-select';
 
 type FilterProps = {
     categories: Category[],
@@ -10,7 +10,7 @@ type FilterProps = {
     setCategory: React.Dispatch<React.SetStateAction<Category | undefined>>,
     category: string | undefined, 
     setIsIrregular: React.Dispatch<React.SetStateAction<boolean | undefined>>,
-}
+};
 
 type Option = {
   value: Category;
@@ -28,25 +28,25 @@ export default function Filters ({
         return word[0].toUpperCase() + word.slice(1)
     };
 
+    const options: Option[] = categories.map(category => ({
+        value: category,
+        label: capitalize(category),
+    }));
+
     const [query, setQuery] = useState('');
     const [debouncedQuery, setDebouncedQuery] = useState('');
 
     useEffect(() => {
         const timer = setTimeout(() => {
             setDebouncedQuery(query)
-        }, 500);
+        }, 300);
         return () => clearTimeout(timer)
     }, [query]);
 
     useEffect(() => {
         if (!debouncedQuery) return;
-        setKeyword(debouncedQuery);
+        setKeyword(debouncedQuery.trim());
     }, [debouncedQuery, setKeyword]);
-
-    const options: Option[] = categories.map(category => ({
-        value: category,
-        label: capitalize(category),
-    }));
 
     return (
         <form action="" className={css.form}>
@@ -95,6 +95,7 @@ export default function Filters ({
                     defaultChecked
                     onChange={() => setIsIrregular(false)}
                     />
+                    <span className={css.customRadio}></span>
                     Regular
                 </label>
                 <label className={css.label}>
@@ -105,6 +106,7 @@ export default function Filters ({
                     value='irregular'
                     onChange={() => setIsIrregular(true)}
                     />
+                    <span className={css.customRadio}></span>
                     Irregular
                 </label>
             </fieldset>

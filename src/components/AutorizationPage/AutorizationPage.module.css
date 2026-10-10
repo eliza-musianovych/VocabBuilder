@@ -32,7 +32,7 @@
 }
 
 @media screen and (min-width: 768px) {
-    .section {
+    .main {
         flex-direction: column-reverse;
         padding-top: 140px;
         padding-bottom: 106px;
@@ -55,7 +55,7 @@
 }
 
 @media screen and (min-width: 1440px) {
-    .section {
+    .main {
         flex-direction: row-reverse;
         padding-right: 134px; 
         padding-left: 100px;

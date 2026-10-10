@@ -1,0 +1,41 @@
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(18, 20, 23, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal {
+  position: relative;
+  width: 342px;
+  border-radius: 15px;
+  background-color: var(--green);
+  padding: 48px 16px;
+}
+
+.closebtn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+}
+
+@media screen and (min-width: 768px) {
+  .modal {
+  width: 627px;
+  border-radius: 30px;
+  padding: 48px 64px;
+}
+
+.closebtn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+}
+

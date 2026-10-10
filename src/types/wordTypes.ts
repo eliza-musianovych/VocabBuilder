@@ -15,11 +15,11 @@ export interface WordRequest {
   en: string,
   ua: string,
   category: Category,
-  isIrregular: boolean,
+  isIrregular?: boolean,
 };
 
 export interface Word {
-  id: string,
+  _id: string,
   en: string,
   ua: string,
   category: Category,
@@ -27,7 +27,7 @@ export interface Word {
 }
 
 export interface OwnWord {
-  id: string,
+  _id: string,
   en: string,
   ua: string,
   category: Category,
@@ -52,7 +52,7 @@ export interface UsersWordsHttpResponse {
 
 export interface DeleteResponse {
     message: string,
-    id: string,
+    _id: string,
 };
 
 export interface StatisticsResponse {
@@ -60,7 +60,7 @@ export interface StatisticsResponse {
 };
 
 type TaskWord = {
-    id: string,
+    _id: string,
     ua: string,
     task: string,
 };
@@ -70,7 +70,7 @@ export interface TasksResponse {
 };
 
 type AnswersWord = {
-    id: string,
+    _id: string,
     en: string,
     ua: string,
     task: string,
@@ -79,7 +79,7 @@ type AnswersWord = {
 export type AnswersRequest = AnswersWord[];
 
 type AnswersWordResponse = {
-    id: string,
+    _id: string,
     ua: string,
     task: string,
     en: string,

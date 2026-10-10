@@ -1,11 +1,20 @@
 .container {
     position: relative;
     width: 100%;
+    margin-bottom: 32px;
+}
+
+.tableWrapper {
+    border-radius: 8px;
+    overflow: hidden; 
+    background: white;
+    box-shadow: 0 4px 47px 0 rgba(18, 20, 23, 0.08);
 }
 
 .table {
     width: 100%;
-    border-radius: 8px;
+    border-collapse: separate;
+    border-spacing: 0;
 }
 
 .thead {
@@ -18,4 +27,65 @@
 
 .th {
     padding: 16px 14px;
+    font-weight: 500;
+    font-size: 16px;
+    border-bottom: 1px solid #dbdbdb;
+    border-right: 1px solid #dbdbdb;
+    text-align: start;
+}
+
+.th:last-child {
+    border-right: none;
+}
+
+.td {
+    font-weight: 500;
+    font-size: 14px;
+    padding: 16px 14px 16px 10px;
+    border-bottom: 1px solid #dbdbdb;
+    border-right: 1px solid #dbdbdb;
+}
+
+.center {
+    text-align: center;
+    width: 50px;
+}
+
+.td:last-child {
+    border-right: none;
+}
+
+.tbody tr:last-child .td {
+  border-bottom: none; 
+}
+
+@media screen and (min-width: 768px) {
+    .th {
+        padding: 20px;
+        font-size: 18px;
+    }
+
+    .td {
+        padding: 20px;
+        font-size: 18px;
+    }
+
+    .center {
+        width: 66px;
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .th {
+        font-size: 20px;
+    }
+
+    .td {
+        font-size: 20px;
+    }
+
+    .center {
+        min-width: 136px;
+        width: fit-content;
+    }
 }

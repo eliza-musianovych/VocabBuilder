@@ -1,0 +1,108 @@
+.fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.fieldContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.label {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-weight: 500;
+font-size: 14px;
+color: var(--white);
+}
+
+.flield {
+    border: 1px solid #d1d5db;
+    border-radius: 15px; 
+    padding: 12px 24px;
+    font-weight: 500;
+font-size: 16px;
+line-height: 1.5;
+color: var(--white);
+}
+
+.flield:hover,
+.flield:focus,
+.flield:active {
+    outline: none;
+}
+
+.error {
+    font-weight: 400;
+    font-size: 10px;
+line-height: 1.2;
+color: var(--white);
+}
+
+.btnContainer {
+    display: flex;
+    gap: 8px;
+}
+
+.submitbtn {
+    border-radius: 30px;
+    padding: 12px 63px;
+    background-color: var(--white);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--black);
+}
+
+.cancelbtn {
+    border: 1px solid rgba(252, 252, 252, 0.4);
+    border-radius: 30px;
+    padding: 12px 45px;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--white);
+}
+
+
+@media screen and (min-width: 768px) {    
+    .fieldContainer {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: flex-end;
+        gap: 32px;
+        margin-top: 16px;
+    }
+    
+    .label {
+        font-size: 16px;
+    }
+
+.flield {
+    border-color: rgba(252, 252, 252, 0.3);
+    padding: 16px 18px;
+    font-weight: 400;
+    width: 354px;
+}
+
+.btnContainer {
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.submitbtn {
+    padding: 14px 101px;
+    font-size: 18px;
+    line-height: 1.55556;
+}
+
+.cancelbtn {
+    padding: 14px 92px;
+    font-size: 18px;
+    line-height: 1.55556;
+}
+}

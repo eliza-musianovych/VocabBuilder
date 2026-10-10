@@ -1,0 +1,28 @@
+.addBtn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: fit-content;
+    height: 100%;
+}
+
+.text {
+    text-align: left;
+    width: fit-content;
+}
+
+@media screen and (min-width: 768px) {
+    .addBtn {
+        flex-direction: column;
+        gap: 2px;
+        align-items: flex-start;
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .addBtn {
+        flex-direction: row;
+        gap: 8px;
+        align-items: center;
+    }
+}
