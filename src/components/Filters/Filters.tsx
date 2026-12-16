@@ -3,6 +3,7 @@ import css from './Filters.module.css'
 import type { Category } from '../../types/wordTypes';
 import clsx from 'clsx';
 import Select from 'react-select';
+import { FiSearch } from "react-icons/fi";
 
 type FilterProps = {
     categories: Category[],
@@ -58,13 +59,10 @@ export default function Filters ({
                 placeholder='Find the word'
                 onChange={(e) => setQuery(e.target.value)}
                 />
-                <svg
+                <FiSearch 
                 className={css.icon}
-                width={20}
-                height={20}
-                >
-                    <use href='/sprite.svg#icon-search' />
-                </svg>
+                size={20}
+                />
             </div>
 
             <Select

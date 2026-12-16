@@ -24,6 +24,7 @@ import PaginationComponent from '../PaginationComponent/PaginationComponent';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import ProgressCell from '../ProgressCell/ProgressCell';
 import Dashboard from '../Dashboard/Dashboard';
+import English from '../English/English';
 
 export default function DictionaryPage() {
   const dispatch = useAppDispatch();
@@ -116,7 +117,11 @@ export default function DictionaryPage() {
         accessorKey: 'progress',
         header: 'Progress',
         cell: ({ row }) => (
-          <ProgressCell value={row.original.progress} isTablet={isTablet} />
+          <ProgressCell 
+          value={row.original.progress} 
+          isTablet={isTablet}
+          isTraining={false} 
+          />
         ),
       },
       {

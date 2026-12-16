@@ -14,6 +14,8 @@ import { EditWordSchema } from '../../validation/editWordSchema';
 import { useUi } from '../../Ui/useUi';
 import { editWord } from '../../services/wordServices';
 import { useQueryClient } from '@tanstack/react-query';
+import Ukraine from '../Ukraine/Ukraine';
+import English from '../English/English';
 
 type EditFormProps = {
     word: OwnWord;
@@ -35,13 +37,17 @@ export default function EditForm ({ word }: EditFormProps) {
         en: word.en,
     };
 
+    const capitalizeFirst = (value: string) =>
+  value.charAt(0).toUpperCase() + value.slice(1);
+
      const handleEditWord = async (
             values: EditInitialTypes,
             actions: FormikHelpers<EditInitialTypes>
         ) => {
             try {
             const payload = {
-              ...values,
+              ua: capitalizeFirst(values.ua.trim()),
+              en: capitalizeFirst(values.en.trim()),
               category: word.category,
               isIrregular: word.isIrregular,
             };
@@ -103,14 +109,7 @@ export default function EditForm ({ word }: EditFormProps) {
                         className={css.label}
                         htmlFor={`${fieldId}-ua`}
                         >
-                            <svg
-                            className={css.icon}
-                            width={28}
-                            height={28}
-                            >
-                                <use href='/sprite.svg#icon-ukraine' />
-                            </svg>
-                            Ukrainian
+                            <Ukraine />
                         </label>
                         <Field
                         className={css.flield}
@@ -128,14 +127,7 @@ export default function EditForm ({ word }: EditFormProps) {
                         className={css.label}
                         htmlFor={`${fieldId}-en`}
                         >
-                            <svg
-                            className={css.icon}
-                            width={28}
-                            height={28}
-                            >
-                                <use href='/sprite.svg#icon-united-kingdom' />
-                            </svg>
-                            English
+                            <English />
                         </label>
                         <Field
                         className={css.flield}

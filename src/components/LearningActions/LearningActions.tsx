@@ -1,6 +1,10 @@
 import { NavLink } from 'react-router-dom';
 import css from './LearningActions.module.css'
 import { useUi } from '../../Ui/useUi';
+import { 
+    FaArrowRightLong,
+    FaPlus
+ } from "react-icons/fa6";
 
 export default function LearningActions ({ type }: { type: 'dictionary' | 'recommend' }) {
     const { openAddWord } = useUi();
@@ -15,26 +19,20 @@ export default function LearningActions ({ type }: { type: 'dictionary' | 'recom
             onClick={openAddWord}
             >
                 Add word 
-                <svg
-                className={css.icon}
-                width={20}
-                height={20}
-                >
-                    <use href='/sprite.svg#icon-plus' />
-                </svg>
+                <FaPlus 
+                size={15}
+                color='var(--green)'
+                />
             </button>}
             <NavLink 
             to={'/training'}
             className={css.btn}
             >
                 Train oneself 
-                <svg
-                className={css.icon}
-                width={20}
-                height={20}
-                >
-                    <use href='/sprite.svg#icon-switch-horizontal-01' />
-                </svg>
+                <FaArrowRightLong 
+                size={15}
+                color='var(--green)'
+                />
             </NavLink>
         </div>
     )

@@ -1,7 +1,8 @@
 import { 
   Routes,
   Route,
-  Navigate
+  Navigate,
+  useNavigate
 } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 
@@ -18,6 +19,8 @@ import AddWordForm from './components/AddWordForm/AddWordForm';
 import { useUi } from './Ui/useUi';
 import EditForm from './components/EditForm/EditForm';
 import Recommend from './pages/Recommend';
+import Training from './pages/Training';
+import WellDoneModal from './components/WellDoneModal/WellDoneModal';
 
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -30,6 +33,12 @@ function App() {
   const { isEditWordOpen } = useUi();
   const { closeEditWord } = useUi();
   const { editingWord } = useUi();
+
+  const { isWellDoneOpen } = useUi();
+  const { closeWellDone } = useUi();
+  const { answer } = useUi();
+
+  const navigate = useNavigate();
 
   return (
     <>
@@ -48,6 +57,7 @@ function App() {
         <Route element={<PrivateRoutes />}>
           <Route path='/dictionary' element={<Dictionary />} />
           <Route path='/recommend' element={<Recommend />} />
+          <Route path='/training' element={<Training />} />
         </Route>     
       </Routes>
 
@@ -60,6 +70,16 @@ function App() {
       {isEditWordOpen && editingWord &&
       <Modal onClose={closeEditWord}>
         <EditForm word={editingWord}/>
+      </Modal>}
+
+      {isWellDoneOpen &&  answer &&
+      <Modal 
+      onClose={() => {
+        closeWellDone();
+        navigate("/dictionary", { replace: true });
+      }}
+        >
+        <WellDoneModal answer={answer}/>
       </Modal>}
     </>
   )

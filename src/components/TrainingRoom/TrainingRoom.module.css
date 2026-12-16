@@ -1,0 +1,69 @@
+.container {
+    padding: 24px 16px 76px 16px;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 68px);
+    box-sizing: border-box;
+}
+
+.btnContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    margin-top: 116px;
+}
+
+.saveBtn {
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    background: var(--green);
+
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--white);
+    height: 56px;
+}
+
+.cancel {
+    font-weight: 700;
+    font-size: 16px;
+    color: rgba(18, 20, 23, 0.5);
+}
+
+@media screen and (min-width: 768px) {
+    .container {
+        padding: 62px 32px 104px 32px;
+    }
+
+    .btnContainer {
+        flex-direction: row;
+        margin-top: 40px;
+    }
+
+    .saveBtn {
+        width: 203px;
+    }
+    
+    .cancel {
+        border: 1px solid var(--green);
+        border-radius: 30px;
+        padding: 14px 71px;
+        width: 203px;
+        height: 56px;
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .container {
+        padding: 62px 100px 102px 100px;
+    }
+
+    .btnContainer {
+      margin-top: 80px;  
+    }
+}

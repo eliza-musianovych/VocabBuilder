@@ -1,5 +1,7 @@
 import css from './AddToDictionary.module.css'
-import { addNewWordById } from '../../services/wordServices'
+import { useQueryClient } from '@tanstack/react-query';
+import { addNewWordById } from '../../services/wordServices';
+import { FaArrowRightLong } from "react-icons/fa6";
 
 type AddToDictionaryProps = {
     value: string,
@@ -13,9 +15,15 @@ export default function AddToDictionary ({
     onSuccess
 }: AddToDictionaryProps) {
 
+    const queryClient = useQueryClient();
+
     const handleClick = async () => {
         try {
             await addNewWordById(value);
+
+            await queryClient.invalidateQueries({
+              queryKey: ['statistics'],
+            });
             onSuccess();
         } catch (error) {
             console.error(error);
@@ -29,13 +37,10 @@ export default function AddToDictionary ({
             onClick={handleClick}
           >
             {isTablet && <p className={css.text}>Add to dictionary</p>}
-            <svg
-                className={css.icon}
-                width={20}
-                height={20}
-                >
-                    <use href='/sprite.svg#icon-switch-horizontal-01' />
-                </svg>
+            <FaArrowRightLong
+                                        size={20}
+                                        color="var(--green)"
+                                        />
           </button>
     )
 }

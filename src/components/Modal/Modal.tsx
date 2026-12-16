@@ -1,6 +1,7 @@
 import css from './Modal.module.css'
 import { createPortal } from 'react-dom'
 import { useEffect } from 'react';
+import { CgClose } from "react-icons/cg";
 
 type ModalProps = {
     children: React.ReactNode;
@@ -42,13 +43,11 @@ export default function Modal ({ children, onClose }: ModalProps) {
                 onClick={onClose}
                 aria-label='Close modal'
                 >
-                    <svg
-                    width={24}
-                    height={24}
+                    <CgClose
                     className={css.closeBtn}
-                    >
-                        <use href='/sprite.svg#icon-x' />
-                    </svg>
+                    size={32}
+                    color='#FCFCFC'
+                    />
                 </button>
                 {children}
             </div>

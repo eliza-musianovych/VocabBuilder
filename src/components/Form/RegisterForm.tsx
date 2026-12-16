@@ -9,6 +9,7 @@ import {
 } from "formik";
 import axios from 'axios';
 import { useId } from "react";
+import { LuEye, LuEyeOff } from "react-icons/lu";
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from 'react';
 import type { RegisterRequest } from '../../types/userTypes';
@@ -78,118 +79,126 @@ export default function RegisterForm () {
                 validationSchema={RegistrationSchema}
                 onSubmit={handleRegister}
             >
-                {({ errors, touched, values }) => (
+                {({ errors, touched, values, isSubmitting }) => (
                     <Form>
                     <fieldset className={css.formField}>
-                        <Field
-                        className={clsx(css.formElement, {
-                                [css.formElementError]: touched.name && errors.name,
-                                [css.formElementSuccess]: touched.name && !errors.name,
-                            })}
-                        type='text'
-                        name='name'
-                        id={`${fieldId}-name`}
-                        placeholder='Name'
-                        />
-                        <ErrorMessage
-                        name='name'
-                        >
-                            {msg => <ErrorText msg={msg} />}
-                        </ErrorMessage>
-                        {touched.name && !errors.name && values.name && (
-                            <span className={css.success}>
-                                <svg
-                                className={css.messageIcon}
-                                width={16}
-                                height={16}
-                                >
-                                    <use href='/sprite.svg#icon-checkbox-circle-fill' />
-                                </svg>
-                                Correct name
-                            </span>
-                        )}
-
-                        <Field
-                        className={clsx(css.formElement, {
-                                [css.formElementError]: touched.email && errors.email,
-                                [css.formElementSuccess]: touched.email && !errors.email,
-                            })}
-                        type='email'
-                        name='email'
-                        id={`${fieldId}-email`}
-                        placeholder='Email'
-                        />
-                        <ErrorMessage
-                        name='email'
-                        >
-                            {msg => <ErrorText msg={msg} />}
-                        </ErrorMessage>
-                        {touched.email && !errors.email && values.email && (
-                            <span className={css.success}>
-                                <svg
-                                className={css.messageIcon}
-                                width={16}
-                                height={16}
-                                >
-                                    <use href='/sprite.svg#icon-checkbox-circle-fill' />
-                                </svg>
-                                Correct email
-                            </span>
-                        )}
-
-                        <div className={css.passwordContainer}>
+                        <div className={css.fieldWrapper}>
                             <Field
                             className={clsx(css.formElement, {
-                                [css.formElementError]: touched.password && errors.password,
-                                [css.formElementSuccess]: touched.password && !errors.password,
-                            })}
-                            type={showPassword ? 'text' : 'password'}
-                            name='password'
-                            id={`${fieldId}-password`}
-                            placeholder='Password'
+                                    [css.formElementError]: touched.name && errors.name,
+                                    [css.formElementSuccess]: touched.name && !errors.name,
+                                })}
+                            type='text'
+                            name='name'
+                            id={`${fieldId}-name`}
+                            placeholder='Name'
                             />
-                            <button
-                            className={css.showPassword}
-                            type='button'
-                            onClick={() => setShowPassword((prev) => !prev)}
-                            tabIndex={-1}
-                            >
-                                {showPassword ? <svg
-                                width={20}
-                                height={20}
+                            <div className={css.messageContainer}>
+                                <ErrorMessage
+                                name='name'
                                 >
-                                    <use href='/sprite.svg#icon-eye' />
-                                </svg> :
-                                <svg
-                                width={20}
-                                height={20}
-                                >
-                                    <use href='/sprite.svg#icon-eye-off' />
-                                </svg>}
-                            </button>
+                                    {msg => <ErrorText msg={msg} />}
+                                </ErrorMessage>
+                                {touched.name && !errors.name && values.name && (
+                                    <span className={css.success}>
+                                        <svg
+                                        className={css.messageIcon}
+                                        width={16}
+                                        height={16}
+                                        >
+                                            <use href='/sprite.svg#icon-checkbox-circle-fill' />
+                                        </svg>
+                                        Correct name
+                                    </span>
+                                )}
+                            </div>
                         </div>
-                        <ErrorMessage
-                        name='password'
-                        >
-                            {msg => <ErrorText msg={msg} />}
-                        </ErrorMessage>
-                        {touched.password && !errors.password && values.password && (
-                            <span className={css.success}>
-                                <svg
-                                className={css.messageIcon}
-                                width={16}
-                                height={16}
+
+                        <div className={css.fieldWrapper}>
+                            <Field
+                            className={clsx(css.formElement, {
+                                    [css.formElementError]: touched.email && errors.email,
+                                    [css.formElementSuccess]: touched.email && !errors.email,
+                                })}
+                            type='email'
+                            name='email'
+                            id={`${fieldId}-email`}
+                            placeholder='Email'
+                            />
+                            <div className={css.messageContainer}>
+                                <ErrorMessage
+                                name='email'
                                 >
-                                    <use href='/sprite.svg#icon-checkbox-circle-fill' />
-                                </svg>
-                                Success password
-                            </span>
-                        )}
+                                    {msg => <ErrorText msg={msg} />}
+                                </ErrorMessage>
+                                {touched.email && !errors.email && values.email && (
+                                    <span className={css.success}>
+                                        <svg
+                                        className={css.messageIcon}
+                                        width={16}
+                                        height={16}
+                                        >
+                                            <use href='/sprite.svg#icon-checkbox-circle-fill' />
+                                        </svg>
+                                        Correct email
+                                    </span>
+                                )}
+                            </div>
+                        </div>
+
+                        <div className={css.fieldWrapper}>
+                            <div className={css.passwordContainer}>
+                                <Field
+                                className={clsx(css.formElement, {
+                                    [css.formElementError]: touched.password && errors.password,
+                                    [css.formElementSuccess]: touched.password && !errors.password,
+                                })}
+                                type={showPassword ? 'text' : 'password'}
+                                name='password'
+                                id={`${fieldId}-password`}
+                                placeholder='Password'
+                                />
+                                <button
+                                className={css.showPassword}
+                                type='button'
+                                onClick={() => setShowPassword((prev) => !prev)}
+                                tabIndex={-1}
+                                >
+                                    {showPassword ?
+                                                                    <LuEye
+                                                                    size={20}
+                                                                    /> :
+                                                                    <LuEyeOff
+                                                                    size={20}
+                                                                    />}
+                                </button>
+                            </div>
+                            <div className={css.messageContainer}>
+                                <ErrorMessage
+                                name='password'
+                                >
+                                    {msg => <ErrorText msg={msg} />}
+                                </ErrorMessage>
+                                {touched.password && !errors.password && values.password && (
+                                    <span className={css.success}>
+                                        <svg
+                                        className={css.messageIcon}
+                                        width={16}
+                                        height={16}
+                                        >
+                                            <use href='/sprite.svg#icon-checkbox-circle-fill' />
+                                        </svg>
+                                        Success password
+                                    </span>
+                                )}
+                            </div>
+                        </div>
                     </fieldset>
 
                     <button 
                     type="submit"
                     className={css.btn}
+                    disabled={isSubmitting}
                     >
                         Register
                     </button>

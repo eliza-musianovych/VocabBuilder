@@ -24,8 +24,17 @@
 .formField {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 20px;
     margin-bottom: 32px;
+}
+
+.fieldWrapper {
+    position: relative;
+}
+
+.messageContainer {
+    position: absolute;
+    top: 55px;
 }
 
 .formElement {

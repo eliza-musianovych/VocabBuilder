@@ -59,17 +59,18 @@ export interface StatisticsResponse {
     totalCount: number;
 };
 
-type TaskWord = {
+export type TaskWord = {
     _id: string,
-    ua: string,
+    ua?: string;
+    en?: string,
     task: string,
 };
 
 export interface TasksResponse {
-    words: TaskWord[],
+    tasks: TaskWord[],
 };
 
-type AnswersWord = {
+export type AnswersWord = {
     _id: string,
     en: string,
     ua: string,
@@ -78,7 +79,7 @@ type AnswersWord = {
 
 export type AnswersRequest = AnswersWord[];
 
-type AnswersWordResponse = {
+export type AnswersWordResponse = {
     _id: string,
     ua: string,
     task: string,

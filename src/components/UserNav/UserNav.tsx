@@ -4,9 +4,10 @@ import { NavLink } from 'react-router-dom';
 
 type UserNavProps = {
     type: 'header' | 'menu';
+    onClose?: () => void;
 };
 
-export default function UserNav ({ type }: UserNavProps) {
+export default function UserNav ({ type, onClose }: UserNavProps) {
     const isHeader = type === 'header';
 
     return (
@@ -15,6 +16,7 @@ export default function UserNav ({ type }: UserNavProps) {
                 <li>
                     <NavLink
                     to={'/dictionary'}
+                    onClick={isHeader ? undefined : () => onClose?.()}
                     className={({ isActive }) => 
                         clsx(
                             css.navItem,
@@ -33,6 +35,7 @@ export default function UserNav ({ type }: UserNavProps) {
                 <li>
                     <NavLink
                     to={'/recommend'}
+                    onClick={isHeader ? undefined : () => onClose?.()}
                     className={({ isActive }) => 
                         clsx(
                             css.navItem,
@@ -51,6 +54,7 @@ export default function UserNav ({ type }: UserNavProps) {
                 <li>
                     <NavLink
                     to={'/training'}
+                    onClick={isHeader ? undefined : () => onClose?.()}
                     className={({ isActive }) => 
                         clsx(
                             css[type],

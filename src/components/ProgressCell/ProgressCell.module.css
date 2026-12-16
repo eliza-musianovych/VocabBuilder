@@ -3,19 +3,46 @@
     gap: 16px;
     align-items: center;
     justify-content: center;
-    height: 100%;
     width: 100%;
+}
+
+.trainingContainer {
+    justify-content: end;
 }
 
 .progressValue {
     font-size: 18px;
 }
 
-@media screen and (min-width: 1440px) {
-    .container {
-        justify-content: flex-start;
-    }
+.trainingProgress {
+    :global(.CircularProgressbar-text) {
+   font-weight: 500;
+  line-height: 1.5;
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-size: 40px;
+   fill: var(--black);
+}
+}
 
+.trainingProgressContainer {
+    width: 44px; 
+    height: 44px;
+}
+
+.progressContainer {
+    width: 24px;
+    height: 24px;
+}
+
+@media screen and (min-width: 786px) {
+    .trainingProgressContainer {
+        width: 58px; 
+        height: 58px;
+    }
+}
+
+@media screen and (min-width: 1440px) {
     .progressValue {
         font-size: 22px;
     }

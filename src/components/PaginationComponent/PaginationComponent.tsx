@@ -1,6 +1,5 @@
 import clsx from 'clsx';
 import css from './Pagination.module.css'
-import { useEffect } from 'react';
 import usePagination from '@mui/material/usePagination';
 import { HiChevronRight } from "react-icons/hi";
 import { HiChevronLeft } from "react-icons/hi";

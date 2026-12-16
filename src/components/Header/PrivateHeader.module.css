@@ -34,6 +34,10 @@
     width: 19px;
 }
 
+.logoutBtn {
+    display: none;
+}
+
 @media screen and (min-width: 768px) {
     .header {
         height: 88px;
@@ -63,7 +67,23 @@
     .header {
         padding: 20px 100px;
     }
+
     .burgerBtn {
         display: none;
     }
+
+    
+.logoutBtn {
+    display: block;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.logout {
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--black);
+}
 }

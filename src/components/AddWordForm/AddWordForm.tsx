@@ -16,6 +16,9 @@ import { useUi } from '../../Ui/useUi';
 import { AddWordSchema } from '../../validation/addWordSchema';
 import SelectComponent from '../SelectComponent/SelectComponent'
 import { useQueryClient } from '@tanstack/react-query';
+import Ukraine from '../Ukraine/Ukraine';
+import English from '../English/English';
+import ErrorText from '../ErrorText/ErrorText';
 
 export default function AddWordForm () {
     const fieldId = useId();
@@ -29,13 +32,19 @@ export default function AddWordForm () {
         en: '',
     };
 
+        const capitalizeFirst = (value: string) =>
+  value.charAt(0).toUpperCase() + value.slice(1);
+
+
      const handleAddWord = async (
             values: WordRequest,
             actions: FormikHelpers<WordRequest>
         ) => {
             try {
             const payload = {
-              ...values,
+              ua: capitalizeFirst(values.ua.trim()),
+              en: capitalizeFirst(values.en.trim()),
+              category: values.category,
               ...(values.category === 'verb' && 
                 { isIrregular: values.isIrregular ?? 
                 false }),
@@ -106,50 +115,42 @@ export default function AddWordForm () {
                         className={css.label}
                         htmlFor={`${fieldId}-ua`}
                         >
-                            <svg
-                            className={css.icon}
-                            width={28}
-                            height={28}
-                            >
-                                <use href='/sprite.svg#icon-ukraine' />
-                            </svg>
-                            Ukrainian
+                            <Ukraine />
                         </label>
-                        <Field
-                        className={css.flield}
-                        type='text'
-                        name='ua'
-                        id={`${fieldId}-ua`}
-                        />
-                        <ErrorMessage
-                        className={css.error}
-                        name='ua'
-                        />
+                        <div className={css.inputWrapper}>
+                            <Field
+                            className={css.flield}
+                            type='text'
+                            name='ua'
+                            id={`${fieldId}-ua`}
+                            />
+                            <ErrorMessage
+                            className={css.error}
+                            name='ua'
+                            component="span"
+                            />
+                        </div>
                     </div>
                     <div className={css.fieldContainer}>
                         <label
                         className={css.label}
                         htmlFor={`${fieldId}-en`}
                         >
-                            <svg
-                            className={css.icon}
-                            width={28}
-                            height={28}
-                            >
-                                <use href='/sprite.svg#icon-united-kingdom' />
-                            </svg>
-                            English
+                            <English />
                         </label>
-                        <Field
-                        className={css.flield}
-                        type='text'
-                        name='en'
-                        id={`${fieldId}-en`}
-                        />
-                        <ErrorMessage
-                        className={css.error}
-                        name='en'
-                        />
+                        <div className={css.inputWrapper}>
+                            <Field
+                            className={css.flield}
+                            type='text'
+                            name='en'
+                            id={`${fieldId}-en`}
+                            />
+                            <ErrorMessage
+                            className={css.error}
+                            name='en'
+                            component="span"
+                            />
+                        </div>
                     </div>
                 </fieldset>
                 

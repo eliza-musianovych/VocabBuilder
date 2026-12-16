@@ -6,6 +6,8 @@ import { useEffect } from 'react';
 import { logout } from '../../services/authServices';
 import { useAuth } from '../../auth/useAuth';
 import { useNavigate } from 'react-router-dom';
+import { CgClose } from "react-icons/cg";
+import { FaArrowRightLong } from "react-icons/fa6";
 
 type SidebarProps = {
     isOpen: boolean; 
@@ -55,24 +57,25 @@ export default function Sidebar ({ isOpen, onClose }: SidebarProps) {
                 className={css.closeBtn}
                 onClick={onClose}
                 >
-                <svg
+                <CgClose
                 className={css.closeBtn}
-                >
-                    <use href='/sprite.svg#icon-x' />
-                </svg>
+                color='var(--white)'
+                size={40}
+                />
                 </button>
             </div>
             <div>
-                <UserNav type='menu' />
+                <UserNav type='menu' onClose={onClose} />
                 <button
                 type='button'
                 className={css.logoutBtn}
                 onClick={handleLogout}
                 > 
                     <p className={css.logout}>Log out</p>
-                    <svg width={16} height={16} >
-                        <use href='/sprite.svg#icon-arrow-right' />
-                    </svg>
+                    <FaArrowRightLong
+                    size={14}
+                    color="var(--white)"
+                    />
                 </button>
             </div>
             <img

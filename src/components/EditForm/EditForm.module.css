@@ -12,12 +12,7 @@
 }
 
 .label {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    font-weight: 500;
-font-size: 14px;
-color: var(--white);
+    color: var(--white);
 }
 
 .flield {
@@ -76,10 +71,6 @@ color: var(--white);
         justify-content: flex-end;
         gap: 32px;
         margin-top: 16px;
-    }
-    
-    .label {
-        font-size: 16px;
     }
 
 .flield {
