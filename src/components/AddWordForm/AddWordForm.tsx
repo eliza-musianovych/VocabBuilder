@@ -18,7 +18,6 @@ import SelectComponent from '../SelectComponent/SelectComponent'
 import { useQueryClient } from '@tanstack/react-query';
 import Ukraine from '../Ukraine/Ukraine';
 import English from '../English/English';
-import ErrorText from '../ErrorText/ErrorText';
 
 export default function AddWordForm () {
     const fieldId = useId();

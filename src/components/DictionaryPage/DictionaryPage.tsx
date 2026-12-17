@@ -24,7 +24,6 @@ import PaginationComponent from '../PaginationComponent/PaginationComponent';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import ProgressCell from '../ProgressCell/ProgressCell';
 import Dashboard from '../Dashboard/Dashboard';
-import English from '../English/English';
 
 export default function DictionaryPage() {
   const dispatch = useAppDispatch();
