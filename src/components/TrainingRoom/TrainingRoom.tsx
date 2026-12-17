@@ -11,12 +11,14 @@ import ProgressCell from "../ProgressCell/ProgressCell";
 import { useMutation } from "@tanstack/react-query";
 import { postAnswers } from "../../services/wordServices";
 import { useUi } from "../../Ui/useUi";
+import { useNavigate } from "react-router-dom";
 
 type TrainingRoomProps = {
     tasks: TaskWord[];
 };
 
 export default function TrainingRoom ({ tasks }: TrainingRoomProps) {
+    const navigate = useNavigate();
     const { openWellDone } = useUi();
 
     const [currentTaskIndex, setCurrentTaskIndex] = useState(0);
@@ -72,7 +74,11 @@ export default function TrainingRoom ({ tasks }: TrainingRoomProps) {
                     {isPending ? "Saving..." : "Save"}
                 </button>
                 <button
-                className={css.cancel}>
+                className={css.cancel}
+                onClick={() => {
+                    navigate("/dictionary", { replace: true })
+                }}
+                >
                     Cancel
                 </button>
             </div>

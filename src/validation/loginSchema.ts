@@ -3,10 +3,10 @@ import * as Yup from 'yup';
 export const LoginSchema = Yup.object().shape({
     email: Yup.string()
         .email()
-        .matches(/^\w+@[a-zA-Z_]+?\.[a-zA-Z]{2,3}$/, "Введіть email у форматі test@gmail.com")
-        .required("Електронна пошта обов'язкова"),
+        .matches(/^\w+@[a-zA-Z_]+?\.[a-zA-Z]{2,3}$/, "Enter an email in the format test@gmail.com")
+        .required("Email is required"),
     
     password: Yup.string()
-        .matches(/^(?=.*[a-zA-Z]{6})(?=.*\d)[a-zA-Z\d]{7}$/, 'Пароль повинен мати 6 літер англійською та одну цифру')
-        .required("Пароль обов'язковий"),
+        .matches(/^(?=.*[a-zA-Z]{6})(?=.*\d)[a-zA-Z\d]{7}$/, "Password must contain 6 English letters and one number")
+        .required("Password is required"),
 });
